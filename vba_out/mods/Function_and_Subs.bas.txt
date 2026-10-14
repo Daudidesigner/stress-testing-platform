@@ -1,0 +1,402 @@
+Attribute VB_Name = "Function_and_Subs"
+
+Sub UpdateModelAftrResultRefresh()
+'DEVELOPER: Rweyemamu Barongo rbarongo@gmail.com, Khadijah Jumanne Kishimba kjkishimba@bot.go.tz and Emmily Stephen Mligwa emstephen@bot.go.tz
+'DATE:  08 August 2019
+'DESCRIPTION: This procudure calls various other procedures when it is executed.
+              'It is meant to be executed during Worksheet_Change trigger of "Data" worksheet in order to update
+              'data in the Model worksheets instead of over 19,000 excel links which are difficult to maintain
+'INPUT:   nil
+'OUTPUT:  nil
+ Call Baseline
+ Call Provisions
+ Call Loans
+ Call BaselineInterestrate
+ Call BaselineFX
+ Call BaselineIncome
+ Call BaselineLiquidityRiskPre
+ Call BaselineLiquidityRiskPost
+ Call BaselineMFScenario
+ Call BaselineContagionRisk
+End Sub
+
+Public Sub UpdateContagionTableF1Part1()
+ Dim ws1, ws2 As Worksheet
+ Set ws1 = ThisWorkbook.Worksheets("Data")
+ Set ws2 = ThisWorkbook.Worksheets("Contagion Risk")
+
+   'ws1.Activate
+   'ws1.Range("C375:BN438").Select
+   ws1.Range("C375:BN438").Copy
+   'ws2.Activate
+   ws2.Range("C15:BN78").PasteSpecial Paste:=xlPasteValues
+   'Selection.PasteSpecial Paste:=xlPasteValues
+End Sub
+
+Public Sub UpdateContagionTableF1Part2()
+ Dim ws1 As Worksheet
+ Dim startRow, endRow, startColumn, endColumn, i, j As Integer
+ Set ws1 = ThisWorkbook.Worksheets("Contagion Risk")
+ startRow = 15
+ endRow = 78
+ startColumn = 3
+ endColumn = 66
+ 
+ For i = startRow To endRow
+   For j = startColumn To endColumn
+         ws1.Cells(i + 63, j).ClearContents
+   Next j
+ Next i
+
+ For i = startRow To endRow
+   For j = startColumn To endColumn
+      If ws1.Cells(i, j) < 0 Then
+         ws1.Cells(i + 63, j).Value = ws1.Cells(i, j).Value
+      End If
+   Next j
+ Next i
+
+
+End Sub
+
+Public Sub UpdateContagionTableF2Part1()
+ Dim ws1 As Worksheet
+ Dim startRow, endRow, startColumn, endColumn, i, j As Integer
+ Set ws1 = ThisWorkbook.Worksheets("Contagion Risk")
+ startRow = 82
+ endRow = 141
+ startColumn = 7
+ endColumn = 62
+ 
+ For i = startRow To endRow
+   For j = startColumn To endColumn
+         ws1.Cells(i + 70, j).ClearContents
+   Next j
+ Next i
+
+
+ 
+  For i = startRow To endRow
+   For j = startColumn To endColumn
+'      If i - 152 = j - 7 Then
+'         ws1.Cells(i + 70, j).ClearContents
+'      ElseIf i = 17 Or i = 18 Or i = 19 Or i = 20 Then
+'         ws1.Cells(i + 70, j).ClearContents
+ '     Else
+         If IsEmpty(ws1.Cells(i, j).Value) Then
+            ws1.Cells(i + 70, j).Value = ws1.Cells(143, j).Value
+         Else
+            ws1.Cells(i + 70, j).Value = ws1.Cells(143, j).Value + ws1.Cells(i, j).Value
+         End If
+ '     End If
+   Next j
+ Next i
+
+  For i = startRow + 70 To endRow + 70
+   For j = startColumn To endColumn
+      If i - 152 = j - 7 Or j = 17 Or j = 18 Or j = 19 Or j = 20 Then
+         ws1.Cells(i, j).ClearContents
+      End If
+   Next j
+ Next i
+
+End Sub
+
+
+Public Sub UpdateContagionTableF2Part2()
+ Dim ws1 As Worksheet
+ Dim startRow, endRow, startColumn, endColumn, i, j As Integer
+ Set ws1 = ThisWorkbook.Worksheets("Contagion Risk")
+ startRow = 152
+ endRow = 211
+ startColumn = 7
+ endColumn = 62
+ 
+ For i = startRow To endRow
+   For j = startColumn To endColumn
+         ws1.Cells(i + 66, j).ClearContents
+   Next j
+ Next i
+
+
+ 
+  For i = startRow To endRow
+   For j = startColumn To endColumn
+'      If i - 152 = j - 7 Then
+'         ws1.Cells(i + 70, j).ClearContents
+'      ElseIf i = 17 Or i = 18 Or i = 19 Or i = 20 Then
+'         ws1.Cells(i + 70, j).ClearContents
+ '     Else
+         If ws1.Cells(143, j).Value > 0 And ws1.Cells(i, j).Value < 0 Then
+            ws1.Cells(i + 66, j).Value = 1
+         Else
+            ws1.Cells(i + 66, j).Value = 0
+         End If
+ '     End If
+   Next j
+ Next i
+
+
+  For i = startRow + 66 To endRow + 66
+   For j = startColumn To endColumn
+      If i - 218 = j - 7 Or j = 17 Or j = 18 Or j = 19 Or j = 20 Then
+         ws1.Cells(i, j).ClearContents
+      End If
+   Next j
+ Next i
+ 
+End Sub
+
+
+Public Sub UpdateContagionTableF2Part3()
+'DEVELOPER: Rweyemamu Ignatitus Barongo (rbarongo@gmail.com, ribarongo@bot.go.tz)
+'DATE:  08 August 2019
+'DESCRIPTION: This function procedure takes values in Table F2 Part 2, swap positions and write into Table F2 Part 3
+'INPUT:   nil
+'OUTPUT:  nil
+ Dim ws1 As Worksheet
+ Dim startRow, endRow, startColumn, endColumn, i, j, translation As Integer
+ Dim a, b As Integer
+ Set ws1 = ThisWorkbook.Worksheets("Contagion Risk")
+ startRow = 218  'of Table F2 Part2 which is source of data
+ endRow = 277    'of Table F2 Part2 which is source of data
+ startColumn = 7  'of Table F2 Part2 and Part3
+ endColumn = 62   'of Table F2 Part2 and Part3
+ translation = 63 'number of cells between counterpart cells of Table F2 Part1 and F2 Part 2
+ 
+ 'First clear contents of Table F2 Part 3 before receiving new data
+ For i = startRow To endRow
+   For j = startColumn To endColumn
+         ws1.Cells(i + translation, j).ClearContents
+   Next j
+ Next i
+ 
+ 'Move swapped data from Table F2 Part 2 to Table F2 Part 3
+  For i = startRow To endRow
+   For j = startColumn To endColumn
+        a = i - startRow
+        b = j - startColumn
+            ws1.Cells(startRow + b + translation, startColumn + a).Value = ws1.Cells(i, j).Value
+   Next j
+  Next i
+
+
+End Sub
+
+Sub Baseline()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Credit Risk")
+ws.Range("D57").Value = "=SUM(G57,H57,M57,Y57,AH57,AJ57,AN57,AO57,AW57,AZ57,BA57,BD57,BE57,BF57,BH57,BI57,BJ57)"
+ws.Range("E57").Value = "=SUM(I57,J57,K57,N57,O57,AB57,AE57,AF57,AG57,AI57,AK57,AM57,AP57,AQ57,AR57,AS57,AT57,AU57,AV57,AX57,AY57,BB57,BC57,BG57)"
+ws.Range("F57").Value = "=SUM(L57,W57,X57,AA57,AD57,AL57)"
+ws.Range("BK57").Value = "=SUM(P57,U57,V57,Z57,AC57)"
+ws.Range("C57").Value = "=SUM(D57,E57,F57,BK57)"
+ws.Range("Q63").Value = "=SUM(G63,H63,I63,J63,K63)"
+ws.Range("R63").Value = "=SUM(G63,H63,I63,J63,K63,L63,M63,N63,O63,P63)"
+ws.Range("S63").Value = "=SUM(U63,V63,W63,X63,Y63,Z63,AA63,AB63,AC63,AD63,AE63,AF63,AG63,AH63,AI63,AJ63,AK63,AL63,AM63,AN63)"
+ws.Range("T63").Value = "=SUM(AO63,AP63,AQ63,AR63,AS63,AT63,AU63,AV63,AW63,AX63,AY63,AW63,AZ63,BA63,BB63,BC63,BD63,BE63,BF63,BG63,BH63,BI63,BJ63)"
+
+
+
+End Sub
+Sub Provisions()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Credit Risk")
+ws.Range("D89").Value = "=AVERAGE(G89,H89,M89,Y89,AH89,AJ89,AN89,AO89,AW89,AZ89,BA89,BD89,BE89,BF89,BH89,BI89,BJ89)"
+ws.Range("E89").Value = "=AVERAGE(I89,J89,K89,N89,O89,AB89,AE89,AF89,AG89,AI89,AK89,AM89,AP89,AQ89,AR89,AS89,AT89,AU89,AV89,AX89,AY89,BB89,BC89,BG89)"
+
+ws.Range("F89").Value = "=AVERAGE(L89,W89,X89,AA89,AD89,AL89)"
+ws.Range("BK89").Value = "=AVERAGE(P89,U89,V89,Z89,AC89)"
+ws.Range("C89").Value = "=AVERAGE(D89,E89,F89,BK89)"
+End Sub
+
+Sub Loans()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Credit Risk")
+ws.Range("D216").Value = "=AVERAGE(G216,H216,M216,Y216,AH216,AJ216,AN216,AO216,AW216,AZ216,BA216,BD216,BE216,BF216,BH216,BI216,BJ216)"
+ws.Range("E216").Value = "=AVERAGE(I216,J216,K216,N216,O216,AB216,AE216,AF216,AG216,AI216,AK216,AM216,AP216,AQ216,AR216,AS216,AT216,AU216,AV216,AX216,AY216,BB216,BC216,BG216)"
+
+ws.Range("F216").Value = "=AVERAGE(L216,W216,X216,AA216,AD216,AL216)"
+ws.Range("BK216").Value = "=AVERAGE(P216,U216,V216,Z216,AC216)"
+ws.Range("C216").Value = "=AVERAGE(D216,E216,F216,BK216)"
+End Sub
+
+Sub BaselineInterestrate()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Interest Rate Risk")
+ws.Range("D48").Value = "=SUM(G48,H48,M48,Y48,AH48,AJ48,AN48,AO48,AW48,AZ48,BA48,BD48,BE48,BF48,BH48,BI48,BJ48)"
+ws.Range("E48").Value = "=SUM(I48,J48,K48,N48,O48,AB48,AE48,AF48,AG48,AI48,AK48,AM48,AP48,AQ48,AR48,AS48,AT48,AU48,AV48,AX48,AY48,BB48,BC48,BG48)"
+ws.Range("F48").Value = "=SUM(L48,W48,X48,AA48,AD48,AL48)"
+ws.Range("BK48").Value = "=SUM(P48,U48,V48,Z48,AC48)"
+ws.Range("C48").Value = "=SUM(D48,E48,F48,BK48)"
+
+ws.Range("D75").Value = "=average(G75,H75,M75,Y75,AH75,AJ75,AN75,AO75,AW75,AZ75,BA75,BD75,BE75,BF75,BH75,BI75,BJ75)"
+ws.Range("E75").Value = "=average(I75,J75,K75,N75,O75,AB75,AE75,AF75,AG75,AI75,AK75,AM75,AP75,AQ75,AR75,AS75,AT75,AU75,AV75,AX75,AY75,BB75,BC75,BG75)"
+ws.Range("F75").Value = "=average(L75,W75,X75,AA75,AD75,AL75)"
+ws.Range("BK75").Value = "=average(P75,U75,V75,Z75,AC75)"
+ws.Range("C75").Value = "=average(D75,E75,F75,BK75)"
+
+ws.Range("D76").Value = "=average(G76,H76,M76,Y76,AH76,AJ76,AN76,AO76,AW76,AZ76,BA76,BD76,BE76,BF76,BH76,BI76,BJ76)"
+ws.Range("E76").Value = "=average(I76,J76,K76,N76,O76,AB76,AE76,AF76,AG76,AI76,AK76,AM76,AP76,AQ76,AR76,AS76,AT76,AU76,AV76,AX76,AY76,BB76,BC76,BG76)"
+ws.Range("F76").Value = "=average(L76,W76,X76,AA76,AD76,AL76)"
+ws.Range("BK76").Value = "=average(P76,U76,V76,Z76,AC76)"
+ws.Range("C76").Value = "=average(D76,E76,F76,BK76)"
+
+ws.Range("Q48").Value = "=SUM(G48,H48,I48,J48,K48)"
+ws.Range("R48").Value = "=SUM(G48,H48,I48,J48,K48,L48,M48,N48,O48,P48)"
+ws.Range("S48").Value = "=SUM(U48,V48,W48,X48,Y48,Z48,AA48,AB48,AC48,AD48,AE48,AF48,AG48,AH48,AI48,AJ48,AK48,AL48,AM48,AN48)"
+ws.Range("T48").Value = "=SUM(AO48,AP48,AQ48,AR48,AS48,AT48,AU48,AV48,AW48,AX48,AY48,AW48,AZ48,BA48,BB48,BC48,BD48,BE48,BF48,BG48,BH48,BI48,BJ48)"
+
+End Sub
+
+Sub BaselineFX()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("FX Risk")
+ws.Range("D27").Value = "=SUM(G27,H27,M27,Y27,AH27,AJ27,AN27,AO27,AW27,AZ27,BA27,BD27,BE27,BF27,BH27,BI27,BJ27)"
+ws.Range("E27").Value = "=SUM(I27,J27,K27,N27,O27,AB27,AE27,AF27,AG27,AI27,AK27,AM27,AP27,AQ27,AR27,AS27,AT27,AU27,AV27,AX27,AY27,BB27,BC27,BG27)"
+ws.Range("F27").Value = "=SUM(L27,W27,X27,AA27,AD27,AL27)"
+ws.Range("BK27").Value = "=SUM(P27,U27,V27,Z27,AC27)"
+ws.Range("C27").Value = "=SUM(D27,E27,F27,BK27)"
+
+ws.Range("D27").Value = "=SUM(G27,H27,M27,Y27,AH27,AJ27,AN27,AO27,AW27,AZ27,BA27,BD27,BE27,BF27,BH27,BI27,BJ27)"
+ws.Range("E27").Value = "=SUM(I27,J27,K27,N27,O27,AB27,AE27,AF27,AG27,AI27,AK27,AM27,AP27,AQ27,AR27,AS27,AT27,AU27,AV27,AX27,AY27,BB27,BC27,BG27)"
+ws.Range("F27").Value = "=SUM(L27,W27,X27,AA27,AD27,AL27)"
+ws.Range("BK27").Value = "=SUM(P27,U27,V27,Z27,AC27)"
+ws.Range("C27").Value = "=SUM(D27,E27,F27,BK27)"
+
+ws.Range("Q27").Value = "=SUM(G27,H27,I27,J27,K27)"
+ws.Range("R27").Value = "=SUM(G27,H27,I27,J27,K27,L27,M27,N27,O27,P27)"
+ws.Range("S27").Value = "=SUM(U27,V27,W27,X27,Y27,Z27,AA27,AB27,AC27,AD27,AE27,AF27,AG27,AH27,AI27,AJ27,AK27,AL27,AM27,AN27)"
+ws.Range("T27").Value = "=SUM(AO27,AP27,AQ27,AR27,AS27,AT27,AU27,AV27,AW27,AX27,AY27,AW27,AZ27,BA27,BB27,BC27,BD27,BE27,BF27,BG27,BH27,BI27,BJ27)"
+
+End Sub
+
+Sub BaselineIncome()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Income Risk")
+ws.Range("D22").Value = "=SUM(G22,H22,M22,Y22,AH22,AJ22,AN22,AO22,AW22,AZ22,BA22,BD22,BE22,BF22,BH22,BI22,BJ22)"
+ws.Range("E22").Value = "=SUM(I22,J22,K22,N22,O22,AB22,AE22,AF22,AG22,AI22,AK22,AM22,AP22,AQ22,AR22,AS22,AT22,AU22,AV22,AX22,AY22,BB22,BC22,BG22)"
+ws.Range("F22").Value = "=SUM(L22,W22,X22,AA22,AD22,AL22)"
+ws.Range("BK22").Value = "=SUM(P22,U22,V22,Z22,AC22)"
+ws.Range("C22").Value = "=SUM(D22,E22,F22,BK22)"
+
+ws.Range("Q22").Value = "=SUM(G22,H22,I22,J22,K22)"
+ws.Range("R22").Value = "=SUM(G22,H22,I22,J22,K22,L22,M22,N22,O22,P22)"
+ws.Range("S22").Value = "=SUM(U22,V22,W22,X22,Y22,Z22,AA22,AB22,AC22,AD22,AE22,AF22,AG22,AH22,AI22,AJ22,AK22,AL22,AM22,AN22)"
+ws.Range("T22").Value = "=SUM(AO22,AP22,AQ22,AR22,AS22,AT22,AU22,AV22,AW22,AX22,AY22,AW22,AZ22,BA22,BB22,BC22,BD22,BE22,BF22,BG22,BH22,BI22,BJ22)"
+
+End Sub
+
+Sub BaselineLiquidityRiskPre()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Liquidity Risk (Pre)")
+ws.Range("D48").Value = "=SUM(G48,H48,M48,Y48,AH48,AJ48,AN48,AO48,AW48,AZ48,BA48,BD48,BE48,BF48,BH48,BI48,BJ48)"
+ws.Range("E48").Value = "=SUM(I48,J48,K48,N48,O48,AB48,AE48,AF48,AG48,AI48,AK48,AM48,AP48,AQ48,AR48,AS48,AT48,AU48,AV48,AX48,AY48,BB48,BC48,BG48)"
+ws.Range("F48").Value = "=SUM(L48,W48,X48,AA48,AD48,AL48)"
+ws.Range("BK48").Value = "=SUM(P48,U48,V48,Z48,AC48)"
+ws.Range("C48").Value = "=SUM(D48,E48,F48,BK48)"
+
+ws.Range("Q48").Value = "=SUM(G48,H48,I48,J48,K48)"
+ws.Range("R48").Value = "=SUM(G48,H48,I48,J48,K48,L48,M48,N48,O48,P48)"
+ws.Range("S48").Value = "=SUM(U48,V48,W48,X48,Y48,Z48,AA48,AB48,AC48,AD48,AE48,AF48,AG48,AH48,AI48,AJ48,AK48,AL48,AM48,AN48)"
+ws.Range("T48").Value = "=SUM(AO48,AP48,AQ48,AR48,AS48,AT48,AU48,AV48,AW48,AX48,AY48,AW48,AZ48,BA48,BB48,BC48,BD48,BE48,BF48,BG48,BH48,BI48,BJ48)"
+
+
+End Sub
+
+Sub BaselineLiquidityRiskPost()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Liquidity Risk (Post)")
+ws.Range("D47").Value = "=SUM(G47,H47,M47,Y47,AH47,AJ47,AN47,AO47,AW47,AZ47,BA47,BD47,BE47,BF47,BH47,BI47,BJ47)"
+ws.Range("E47").Value = "=SUM(I47,J47,K47,N47,O47,AB47,AE47,AF47,AG47,AI47,AK47,AM47,AP47,AQ47,AR47,AS47,AT47,AU47,AV47,AX47,AY47,BB47,BC47,BG47)"
+ws.Range("F47").Value = "=SUM(L47,W47,X47,AA47,AD47,AL47)"
+ws.Range("BK47").Value = "=SUM(P47,U47,V47,Z47,AC47)"
+ws.Range("C47").Value = "=SUM(D47,E47,F47,BK47)"
+
+ws.Range("Q47").Value = "=SUM(G47,H47,I47,J47,K47)"
+ws.Range("R47").Value = "=SUM(G47,H47,I47,J47,K47,L47,M47,N47,O47,P47)"
+ws.Range("S47").Value = "=SUM(U47,V47,W47,X47,Y47,Z47,AA47,AB47,AC47,AD47,AE47,AF47,AG47,AH47,AI47,AJ47,AK47,AL47,AM47,AN47)"
+ws.Range("T47").Value = "=SUM(AO47,AP47,AQ47,AR47,AS47,AT47,AU47,AV47,AW47,AX47,AY47,AW47,AZ47,BA47,BB47,BC47,BD47,BE47,BF47,BG47,BH47,BI47,BJ47)"
+
+
+End Sub
+
+Sub BaselineMFScenario()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("MF Scenario")
+ws.Range("D40").Value = "=SUM(G40,H40,M40,Y40,AH40,AJ40,AN40,AO40,AW40,AZ40,BA40,BD40,BE40,BF40,BH40,BI40,BJ40)"
+ws.Range("E40").Value = "=SUM(I40,J40,K40,N40,O40,AB40,AE40,AF40,AG40,AI40,AK40,AM40,AP40,AQ40,AR40,AS40,AT40,AU40,AV40,AX40,AY40,BB40,BC40,BG40)"
+ws.Range("F40").Value = "=SUM(L40,W40,X40,AA40,AD40,AL40)"
+ws.Range("BK40").Value = "=SUM(P40,U40,V40,Z40,AC40)"
+ws.Range("C40").Value = "=SUM(D40,E40,F40,BK40)"
+
+ws.Range("Q40").Value = "=SUM(G40,H40,I40,J40,K40)"
+ws.Range("R40").Value = "=SUM(G40,H40,I40,J40,K40,L40,M40,N40,O40,P40)"
+ws.Range("S40").Value = "=SUM(U40,V40,W40,X40,Y40,Z40,AA40,AB40,AC40,AD40,AE40,AF40,AG40,AH40,AI40,AJ40,AK40,AL40,AM40,AN40)"
+ws.Range("T40").Value = "=SUM(AO40,AP40,AQ40,AR40,AS40,AT40,AU40,AV40,AW40,AX40,AY40,AW40,AZ40,BA40,BB40,BC40,BD40,BE40,BF40,BG40,BH40,BI40,BJ40)"
+
+
+End Sub
+
+Sub BaselineContagionRisk()
+Dim wb As Workbook
+Dim ws As Worksheet
+Set wb = ThisWorkbook
+Set ws = wb.Sheets("Contagion Risk")
+ws.Range("D15").Value = "=SUM(G15,H15,M15,Y15,AH15,AJ15,AN15,AO15,AW15,AZ15,BA15,BD15,BE15,BF15,BH15,BI15,BJ15)"
+ws.Range("E15").Value = "=SUM(I15,J15,K15,N15,O15,AB15,AE15,AF15,AG15,AI15,AK15,AM15,AP15,AQ15,AR15,AS15,AT15,AU15,AV15,AX15,AY15,BB15,BC15,BG15)"
+ws.Range("F15").Value = "=SUM(L15,W15,X15,AA15,AD15,AL15)"
+ws.Range("BK15").Value = "=SUM(P15,U15,V15,Z15,AC15)"
+ws.Range("C15").Value = "=SUM(D15,E15,F15,BK15)"
+
+ws.Range("Q15").Value = "=SUM(G15,H15,I15,J15,K15)"
+ws.Range("R15").Value = "=SUM(G15,H15,I15,J15,K15,L15,M15,N15,O15,P15)"
+ws.Range("S15").Value = "=SUM(U15,V15,W15,X15,Y15,Z15,AA15,AB15,AC15,AD15,AE15,AF15,AG15,AH15,AI15,AJ15,AK15,AL15,AM15,AN15)"
+ws.Range("T15").Value = "=SUM(AO15,AP15,AQ15,AR15,AS15,AT15,AU15,AV15,AW15,AX15,AY15,AW15,AZ15,BA15,BB15,BC15,BD15,BE15,BF15,BG15,BH15,BI15,BJ15)"
+
+
+End Sub
+
+
+
+
+
+
+
+Public Function GetPeriod(valToBeFound As Variant, arr As Variant) As Boolean
+'DEVELOPER: Ryan Wells (wellsr.com)
+'DESCRIPTION: Function to check if a value is in an array of values
+'INPUT: Pass the function a value to search for and an array of values of any data type.
+'OUTPUT: True if is in array, false otherwise
+Dim element As Variant
+On Error GoTo IsInArrayError: 'array is empty
+    For Each element In arr
+        If element = valToBeFound Then
+            IsInArray = True
+            Exit Function
+        End If
+    Next element
+Exit Function
+IsInArrayError:
+On Error GoTo 0
+IsInArray = False
+
+End Function

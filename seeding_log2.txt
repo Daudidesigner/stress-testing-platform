@@ -1,0 +1,207 @@
+PS C:\Users\user\Desktop\stress testing platform> C:\Users\user\anaconda3\python.exe load_round.py
+>> 
+Round 2024-03-30 (2024 round): 6 months from ST_Model.xlsm
+Saved data_sheet_official: 24320 records, 380 line items x 64 columns, 16 parts, as at 2024-03-30 (replaced 24320 rows)
+   Table A1 - Balance sheet                        31 line items
+   Income statement                                23 line items
+   Table A2 - Other input data                     20 line items
+   Credit risk data                               124 line items
+   Customer Deposits                               11 line items
+   Due to Other Banks (Deposits & Loans)            4 line items
+   Interest rate risk data - Local Currency        15 line items
+   Interest rate risk data - Foreign Currency      16 line items
+   Structure of the Govt bond portfolio            14 line items
+   Weighted Average Interest Rate (Local)          13 line items
+   Weighted Average Interest Rate (Fcy)            13 line items
+   Liquid Assets & Liabilities                     13 line items
+   Exchange rate risk data                          8 line items
+   Past 5 Yr Profits                                7 line items
+   Past 5 Yr ROA (%)                                7 line items
+   Total Exposure (Deposit + Loan) Data            61 line items
+Seeded credit_risk_assumptions: 134 assumptions for round 2024-03-30 from ST_Model.xlsm (Assumptions S) rows 10-195 and 270 (6 left blank) (replaced 134 rows)
+   Capital     4 assumptions
+      row  10  minimum_capital_requirement          =     10.0%
+      row  12  applicable_tax_rate                  =     30.0%
+      row  13  percent_profit_retained              =     50.0%
+      row   9  capital_basis_tier1_and_2            =       1.0
+   Shock 1     7 assumptions
+      row 102  shock1_pass_provisioning             =   (blank)
+      row 103  shock1_special_mention_provisioning  =      3.0%
+      row 104  shock1_substandard_provisioning      =     20.0%
+      row 105  shock1_doubtful_provisioning         =     50.0%
+      row 106  shock1_loss_provisioning             =    100.0%
+      row 107  shock1_collateral_haircut            =      0.0%
+      row 108  shock1_impact_on_rwa_capital         =    100.0%
+   Shock 2     4 assumptions
+      row 111  shock2_npl_increase                  =     28.7%
+      row 113  shock2_basis                         =       1.0
+      row 114  shock2_provisioning_rate             =     20.0%
+      row 115  shock2_impact_on_rwa_capital         =    100.0%
+   Shock 3    13 assumptions
+      row 120  shock3_agriculture                   =     54.0%
+      row 121  shock3_mining                        =   (blank)
+      row 122  shock3_manufacturing                 =     30.7%
+      row 123  shock3_construction                  =     46.3%
+      row 124  shock3_trade                         =     31.5%
+      row 125  shock3_tourism                       =   (blank)
+      row 126  shock3_nbfi                          =   (blank)
+      row 127  shock3_transport_communication       =     34.3%
+      row 128  shock3_personal                      =     27.3%
+      row 129  shock3_electricity_gas               =   (blank)
+      row 130  shock3_other                         =   (blank)
+      row 132  shock3_provisioning_rate             =     20.0%
+      row 133  shock3_impact_on_rwa_capital         =    100.0%
+   Shock 4     5 assumptions
+      row 138  shock4_num_exposures                 =       5.0
+      row 139  shock4_credit_support_recovery       =     70.0%
+      row 140  shock4_provisioning_rate             =     45.0%
+      row 141  shock4_impact_on_rwa_capital         =    100.0%
+      row   -  shock4_synthetic_exposures           =       1.0
+   Interest Rate 21 assumptions
+      row 155  ir_rate_lt_3m                        =      5.1%
+      row 156  ir_rate_3_6m                         =      7.7%
+      row 157  ir_rate_6_12m                        =      7.9%
+      row 158  ir_rate_1_2y                         =      5.2%
+      row 159  ir_rate_2_3y                         =      5.4%
+      row 160  ir_rate_gt_3y                        =      4.5%
+      row 162  ir_include_bond_revaluation          =       0.0
+      row 165  ir_bond1_duration                    = 0.16666666666666663
+      row 166  ir_bond2_duration                    = 1.1004483846160351
+      row 167  ir_bond3_duration                    = 3.34928115358822
+      row 168  ir_bond4_duration                    = 5.172311081556522
+      row 169  ir_bond5_duration                    = 5.876209185063565
+      row 170  ir_bond6_duration                    = 6.360360888203773
+      row  16  ir_sheet_shift_lt_3m                 =    14.33%
+      row  17  ir_sheet_shift_3_6m                  =     5.74%
+      row  18  ir_sheet_shift_6_12m                 =     5.74%
+      row  19  ir_sheet_shift_1_2y                  =     5.74%
+      row  20  ir_sheet_shift_2_3y                  =     5.74%
+      row  21  ir_sheet_shift_gt_3y                 =     5.74%
+      row   -  sheet_parallel_shift                 =       0.0
+      row   -  sheet_last_liability_row             =       0.0
+   Interest Rate 1  9 assumptions
+      row 155  ir_parallel_shift_lt_3m              =    14.33%
+      row 156  ir_parallel_shift_3_6m               =    14.33%
+      row 157  ir_parallel_shift_6_12m              =    14.33%
+      row 158  ir_parallel_shift_1_2y               =    14.33%
+      row 159  ir_parallel_shift_2_3y               =    14.33%
+      row 160  ir_parallel_shift_gt_3y              =    14.33%
+      row 176  ir_parallel_npl_increase             =     28.7%
+      row 177  ir_parallel_provisioning_rate        =     20.0%
+      row 178  ir_parallel_rwa_impact               =    100.0%
+   Interest Rate 2  6 assumptions
+      row 155  ir_shape_shift_lt_3m                 =     15.0%
+      row 157  ir_shape_shift_6_12m                 =    10.01%
+      row 160  ir_shape_shift_gt_3y                 =     4.12%
+      row 176  ir_shape_npl_increase                =      6.0%
+      row 177  ir_shape_provisioning_rate           =     45.0%
+      row 178  ir_shape_rwa_impact                  =    100.0%
+   FX Risk 1   7 assumptions
+      row 187  fx_depreciation_usd                  =     40.0%
+      row 188  fx_depreciation_eur                  =     35.4%
+      row 189  fx_depreciation_gbp                  =     27.7%
+      row 190  fx_depreciation_other                =     34.4%
+      row 193  fx_depreciation_npl_increase         =     28.7%
+      row 194  fx_depreciation_provisioning_rate    =     20.0%
+      row 195  fx_depreciation_rwa_impact           =    100.0%
+   FX Risk 2   4 assumptions
+      row 187  fx_appreciation_usd                  =     10.0%
+      row 188  fx_appreciation_eur                  =     10.0%
+      row 189  fx_appreciation_gbp                  =     10.0%
+      row 190  fx_appreciation_other                =     10.0%
+   FX Risk 3   7 assumptions
+      row 187  fx_mixed_usd                         =    -45.0%
+      row 188  fx_mixed_eur                         =     10.0%
+      row 189  fx_mixed_gbp                         =     10.0%
+      row 190  fx_mixed_other                       =     -5.0%
+      row 193  fx_mixed_npl_increase                =      3.0%
+      row 194  fx_mixed_provisioning_rate           =     45.0%
+      row 195  fx_mixed_rwa_impact                  =    100.0%
+   Income Risk  1 assumptions
+      row 202  income_average_lending_rate          =    15.83%
+   Liquidity  26 assumptions
+      row 212  liquidity_demand_domestic            =     10.0%
+      row 213  liquidity_demand_foreign             =     10.0%
+      row 214  liquidity_savings_domestic           =     10.0%
+      row 215  liquidity_savings_foreign            =     10.0%
+      row 216  liquidity_time_domestic              =     10.0%
+      row 217  liquidity_time_foreign               =     10.0%
+      row 219  liquidity_liquid_available_day       =     80.0%
+      row 220  liquidity_other_available_day        =      1.0%
+      row 230  liquidity_safety_premium             =     50.0%
+      row 233  liquidity_demand_domestic_max        =     10.0%
+      row 233  liquidity_demand_domestic_min        =      0.0%
+      row 234  liquidity_demand_foreign_max         =     10.0%
+      row 234  liquidity_demand_foreign_min         =      0.0%
+      row 235  liquidity_savings_domestic_max       =     10.0%
+      row 235  liquidity_savings_domestic_min       =      0.0%
+      row 236  liquidity_savings_foreign_max        =     10.0%
+      row 236  liquidity_savings_foreign_min        =      0.0%
+      row 237  liquidity_time_domestic_max          =     10.0%
+      row 237  liquidity_time_domestic_min          =      0.0%
+      row 238  liquidity_time_foreign_max           =     10.0%
+      row 238  liquidity_time_foreign_min           =      0.0%
+      row 241  liquidity_selective_liquid_available_day =     80.0%
+      row 242  liquidity_selective_other_available_day =      1.0%
+      row 280  liquidity_shock_selected             =       2.0
+      row 281  liquidity_days                       =       3.0
+      row   -  sheet_liquidity_columns              =       0.0
+   Contagion   1 assumptions
+      row 289  contagion_impact_ratio               =    100.0%
+   Scenario   11 assumptions
+      row 274  scenario_include_opening_pnl         =       1.0
+      row 275  scenario_nii_shock                   =    -10.0%
+      row 276  scenario_non_interest_income_shock   =      0.0%
+      row 277  scenario_non_interest_expense_shock  =      0.0%
+      row 278  scenario_profit_in_car               =     50.0%
+      row 283  scenario_include_liquidity_bs        =       0.0
+      row 284  scenario_margin_lost                 =      5.0%
+      row 265  cr_scenario_shock                    =       2.0
+      row 266  cr_add_large_exposure                =       1.0
+      row 268  ir_scenario_shock                    =       1.0
+      row 270  fx_scenario_shock                    =       1.0
+   Ratings     6 assumptions
+      row 296  ratings_regime                       =       0.0
+      row 334  ratings_pd_rating_5                  =     30.0%
+      row 334  ratings_pd_rating_4                  =     10.0%
+      row 334  ratings_pd_rating_3                  =      5.0%
+      row 334  ratings_pd_rating_2                  =      1.0%
+      row 334  ratings_pd_rating_1                  =      0.1%
+   Reporting   1 assumptions
+      row   -  sheet_period_factor                  =       0.0
+   FX Risk     1 assumptions
+      row   -  sheet_fx_pairing                     =       0.0
+Seeded ratings_policy: 22 ratios for round 2024-03-30 from ST_Model.xlsm (Assumptions S rows 296-334)
+   r303  car                                    <= (12, 14, 16, 18)  weights H/I/J/K = 40.0/7.5/40.0/7.5  flags CFB
+   r304  car_core                               <= (10, 12, 14, 16)  weights H/I/J/K = 40.0/7.5/40.0/7.5  flags CFB
+   r305  npls_net_provisions_to_capital         >= (50, 40, 30, 20)  weights H/I/J/K = -/-/20.0/5.0  flags -FB
+   r306  car_core_to_assets                     <= (3, 6, 9, 12)  weights H/I/J/K = 20.0/5.0/-/-  flags C-B
+   r308  npls_gross_to_loans                    >= (20, 15, 10, 5)  weights H/I/J/K = 40.0/10.0/50.0/15.0  flags CFB
+   r309  sectoral_distribution                  no rating chain on the sheet (B19) (25, 20, 20, 10)  weights H/I/J/K = -/-/50.0/15.0  flags -FB
+   r310  npls_net_provisions_to_capital_2       >= (50, 40, 30, 20)  weights H/I/J/K = 20.0/10.0/-/-  flags C-B
+   r311  large_exposures_to_core_capital        >= (40, 30, 20, 10)  weights H/I/J/K = 40.0/10.0/-/-  flags C-B
+   r312  provisions_to_npls                     <= (25, 45, 60, 75)  weights H/I/J/K = -/-/-/-  flags --B
+   r313  fx_loans_to_total_loans                >= (60, 40, 20, 10)  weights H/I/J/K = -/-/-/-  flags --B
+   r314  rwa_to_assets                          >= (75, 50, 35, 25)  weights H/I/J/K = -/-/-/-  flags --B
+   r316  roa                                    <= (0, 1, 2, 3)  weights H/I/J/K = 40.0/10.0/15.0/5.0  flags CFB
+   r317  roe                                    <= (5, 10, 15, 20)  weights H/I/J/K = -/-/15.0/5.0  flags -FB
+   r318  interest_margin_to_gross_income        <= (5, 10, 15, 20)  weights H/I/J/K = -/-/15.0/5.0  flags -FB
+   r319  non_interest_expense_to_gross_income   <= (15, 15, 10, 5)  weights H/I/J/K = -/-/15.0/5.0  flags -FB
+   r320  nii_to_earning_assets                  <= (2, 4, 6, 8)  weights H/I/J/K = 30.0/5.0/-/-  flags C-B
+   r321  non_interest_expense_to_assets         >= (2, 1.5, 1, 0.5)  weights H/I/J/K = 30.0/5.0/-/-  flags C-B
+   r323  liquid_assets_to_assets                <= (2.5, 5, 15, 15)  weights H/I/J/K = -/-/10.0/15.0  flags -FB
+   r324  liquid_assets_to_short_term_liabilities <= (10, 15, 20, 40)  weights H/I/J/K = 20.0/10.0/10.0/15.0  flags CFB
+   r325  core_deposits_to_funding               <= (70, 80, 90, 100)  weights H/I/J/K = 40.0/10.0/-/-  flags C-B
+   r326  gross_loans_to_deposits                >= (85, 80, 75, 70)  weights H/I/J/K = 40.0/10.0/-/-  flags C-B
+   r329  net_fx_exposure_to_capital             >= (40, 30, 20, 10)  weights H/I/J/K = -/-/5.0/-  flags -FB
+   NOTE: non_interest_expense_to_gross_income (row 319) thresholds [15.0, 15.0, 10.0, 5.0] are not ordered for higher-is-better - some grades are unreachable
+Saved credit_risk_baseline: 2304 records for round 2024-03-30, 36 line items x 64 columns
+   Capital and asset quality                   7 line items
+   Loan classification                         7 line items
+   GL&A backed by cash and guarantees          3 line items
+   Loss provisions (by loan category)          8 line items
+   Provisions as % of non performing loans    11 line items
+
+Loaded rounds:
+  2024-03-30  2024 round   ST_Model.xlsm              6 months  data=24320 assumptions=134 baseline=2304
+PS C:\Users\user\Desktop\stress testing platform> 

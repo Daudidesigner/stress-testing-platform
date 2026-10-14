@@ -1,0 +1,78 @@
+/* The platform's design tokens.  App.css is the one stylesheet that styles
+   the app; these variables are its palette and scale, so a colour or a
+   radius changes in one place.  The dashboard is a fixed light theme. */
+
+:root {
+  /* Palette */
+  --navy: #131b2e;
+  --navy-soft: #232f47;
+  --ink: #1a1a1a;
+  --ink-soft: #374151;
+  --muted: #6b7280;
+  --muted-light: #9aa3b5;
+
+  --page: #f5f6f8;
+  --card: #ffffff;
+  --border: #edeef0;
+  --border-soft: #f2f3f5;
+  --border-input: #d1d5db;
+  --row-hover: #fafbfc;
+
+  /* Status */
+  --breach: #c2540a;
+  --breach-bg: #fdeee0;
+  --breach-border: #f3cfae;
+  --pass: #1a7f37;
+  --pass-bg: #e6f4ea;
+  --pass-border: #b7e0c2;
+  --note: #3730a3;
+  --note-bg: #eef2ff;
+  --note-border: #c7d2fe;
+  --car-bg: #dcfce7;
+
+  /* Sidebar: a fixed dark rail over the light page. Two widths, because it
+     collapses to an icon rail on a wide screen. */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --sidebar-bg: var(--navy);
+  --sidebar-fg: #e8ecf4;
+  --sidebar-fg-dim: #9aa3b5;
+  --sidebar-line: rgba(255, 255, 255, 0.08);
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: rgba(255, 255, 255, 0.11);
+  --sidebar-accent: #4f8cff;
+
+  /* Shape and type */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  --font-sans: -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.45 var(--font-sans);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--page);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 1024px) {
+  :root { font-size: 15px; }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}

@@ -1,0 +1,34 @@
+Attribute VB_Name = "Sheet5"
+Attribute VB_Base = "0{00020820-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+Private Sub Worksheet_Change(ByVal Target As Range)
+'DEVELOPER: Rweyemamu Barongo rbarongo@gmail.com, Khadijah Jumanne Kishimba kjkishimba@bot.go.tz and Emmily Stephen Mligwa emstephen@bot.go.tz
+'DATE:  08 August 2019
+'DESCRIPTION: Below procedures are executed whenever "Data" worksheet is updated within specified "ResultCells" range
+              'Executed procedures update data in the Model worksheets instead of over 19,000 excel links which are difficult to maintain
+'INPUT:   nil
+'OUTPUT:  nil
+    Dim ResultCells As Range
+    ' The variable ResultCells contains the cells that will
+    ' cause an alert when they are changed.
+    Set ResultCells = Range("B1:BN500")
+    If Not Application.Intersect(ResultCells, Range(Target.Address)) Is Nothing Then
+       'Call  updatedata
+       MsgBox "remember to uncommentupdatedata"
+    End If
+End Sub
+
+Private Sub updatedata()
+        Call UpdateModelAftrResultRefresh
+        Call UpdateContagionTableF1Part1
+        Call UpdateContagionTableF1Part2
+        Call UpdateContagionTableF2Part1
+        Call UpdateContagionTableF2Part2
+        Call UpdateContagionTableF2Part3
+End Sub
+

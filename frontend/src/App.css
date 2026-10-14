@@ -1,0 +1,966 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--page);
+  color: var(--ink);
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   Three fixed parts - head, scrolling nav, foot - so the brand and the round
+   picker stay put while twelve links scroll under them on a short screen.
+   Everything below is driven by two attributes on .sidebar:
+     data-collapsed    the desktop rail (persisted)
+     data-mobile-open  the off-canvas drawer (below 900px only)
+   -------------------------------------------------------------------------- */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar[data-collapsed='true'] {
+  width: var(--sidebar-w-collapsed);
+}
+
+/* --- head: brand and the three-line toggle ------------------------------- */
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px 14px 16px;
+  min-height: 66px;
+  border-bottom: 1px solid var(--sidebar-line);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sidebar-badge {
+  background: white;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 10.5px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.6px;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Collapsed, the head is the toggle alone - it is the way back out. */
+.sidebar[data-collapsed='true'] .sidebar-head {
+  justify-content: center;
+  padding: 14px 12px;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-brand {
+  display: none;
+}
+
+.sidebar-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle:hover {
+  background: var(--sidebar-hover);
+  border-color: var(--sidebar-line);
+}
+
+.sidebar-toggle-bar {
+  display: block;
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sidebar-fg);
+  transition: width 0.18s ease, transform 0.18s ease;
+}
+
+/* A small flourish on hover: the bars draw in towards the middle. */
+.sidebar-toggle:hover .sidebar-toggle-bar:nth-child(1),
+.sidebar-toggle:hover .sidebar-toggle-bar:nth-child(3) { width: 11px; }
+
+.sidebar-toggle:hover .sidebar-toggle-bar:nth-child(2) { width: 19px; }
+
+/* Three lines become an X only where the button opens or closes a drawer.
+   The rail's own toggle keeps its three lines - it is a collapse, not a
+   close, and an X there would promise the wrong thing. */
+.topbar .sidebar-toggle[aria-expanded='true'] .sidebar-toggle-bar:nth-child(1),
+.sidebar-toggle--close[aria-expanded='true'] .sidebar-toggle-bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.topbar .sidebar-toggle[aria-expanded='true'] .sidebar-toggle-bar:nth-child(2),
+.sidebar-toggle--close[aria-expanded='true'] .sidebar-toggle-bar:nth-child(2) {
+  width: 0;
+  opacity: 0;
+}
+.topbar .sidebar-toggle[aria-expanded='true'] .sidebar-toggle-bar:nth-child(3),
+.sidebar-toggle--close[aria-expanded='true'] .sidebar-toggle-bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- round picker -------------------------------------------------------- */
+.sidebar-round {
+  padding: 14px 16px 4px;
+}
+
+.sidebar-round-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--sidebar-fg-dim);
+  margin-bottom: 6px;
+}
+
+.sidebar-round select {
+  width: 100%;
+  background: var(--sidebar-hover);
+  color: #fff;
+  border: 1px solid var(--sidebar-line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sidebar-round select:hover {
+  border-color: var(--sidebar-active);
+}
+
+/* Collapsed, a select has no room to be a select: it becomes the year,
+   and clicking it is the way to expand. */
+.sidebar[data-collapsed='true'] .sidebar-round {
+  padding: 14px 12px 4px;
+}
+
+.sidebar-round-chip {
+  width: 100%;
+  padding: 9px 0;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.4px;
+  color: var(--sidebar-fg);
+  background: var(--sidebar-hover);
+  border: 1px solid var(--sidebar-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.sidebar-round-chip:hover {
+  background: var(--sidebar-active);
+  color: #fff;
+}
+
+/* --- nav ----------------------------------------------------------------- */
+.sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 10px 16px;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 8px; }
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--sidebar-line);
+  border-radius: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover { background: var(--sidebar-active); }
+
+.sidebar-section {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--sidebar-fg-dim);
+  padding: 14px 12px 6px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 1px;
+  border-radius: 8px;
+  color: var(--sidebar-fg-dim);
+  text-decoration: none;
+  font-size: 13.5px;
+  white-space: nowrap;
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-fg);
+}
+
+.sidebar-link.active {
+  background: var(--sidebar-active);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* The active marker sits in the link's own left edge, so it survives the
+   nav's overflow clipping that an offset bar would not. */
+.sidebar-link.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sidebar-accent);
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.sidebar-link:hover .sidebar-icon,
+.sidebar-link.active .sidebar-icon { opacity: 1; }
+
+.sidebar-link-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Collapsed: icon only. A section label two characters wide is noise, so it
+   becomes the rule it always was. */
+.sidebar[data-collapsed='true'] .sidebar-nav {
+  padding: 6px 10px 16px;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-link {
+  justify-content: center;
+  gap: 0;
+  padding: 11px 0;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-link-text { display: none; }
+
+.sidebar[data-collapsed='true'] .sidebar-section {
+  height: 1px;
+  padding: 0;
+  margin: 12px 14px;
+  font-size: 0;
+  border-top: 1px solid var(--sidebar-line);
+}
+
+/* --- foot: where this round's numbers came from -------------------------- */
+.sidebar-foot {
+  border-top: 1px solid var(--sidebar-line);
+  padding: 12px 16px;
+  flex-shrink: 0;
+}
+
+.sidebar-foot-line {
+  font-size: 11px;
+  color: var(--sidebar-fg-dim);
+}
+
+.sidebar-foot-source {
+  font-size: 10.5px;
+  color: var(--sidebar-fg-dim);
+  opacity: 0.75;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar[data-collapsed='true'] .sidebar-foot { display: none; }
+
+/* --- narrow screens: a top bar and a drawer ------------------------------ */
+.topbar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sidebar-bg);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(8, 12, 22, 0.55);
+  border: none;
+  padding: 0;
+  animation: scrim-in 0.18s ease;
+}
+
+@keyframes scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-x: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #131b2e;
+}
+
+.page-header p {
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.status-pill.pass {
+  background-color: #e6f4ea;
+  color: #1a7f37;
+}
+
+.status-pill.blocked {
+  background-color: #fdeee0;
+  color: #c2540a;
+}
+
+/* KPI card grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  border: 1px solid #edeef0;
+}
+
+.kpi-card .kpi-label {
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.kpi-card .kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #131b2e;
+}
+
+.kpi-card .kpi-sub {
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.kpi-sub.pass { color: #1a7f37; }
+.kpi-sub.breach { color: #c2540a; }
+.kpi-sub.neutral { color: #6b7280; }
+
+/* Section titles */
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #131b2e;
+  margin: 32px 0 4px;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+/* Table */
+.data-table-wrapper {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #edeef0;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 12px 16px;
+  background-color: #fafbfc;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #edeef0;
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f2f3f5;
+}
+
+tr:hover td {
+  background-color: #fafbfc;
+}
+
+/* Input panel (Assumptions tab) */
+.input-panel {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #edeef0;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-field input {
+  padding: 9px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  width: 140px;
+  font-size: 14px;
+   color: #111827;
+}
+
+.btn-primary {
+  background-color: #131b2e;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+}
+
+.btn-primary:hover {
+  background-color: #232f47;
+}
+
+.btn-ghost {
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Toolbar above a data table */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.table-search {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  width: 260px;
+  font-size: 13px;
+  color: #111827;
+  background-color: white;
+}
+
+.table-search:focus {
+  outline: none;
+  border-color: #131b2e;
+}
+
+.toolbar-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Long tables: frozen header row and line-item column */
+.data-table-wrapper.sticky-table {
+  overflow: auto;
+  max-height: calc(100vh - 320px);
+}
+
+.sticky-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.sticky-table thead th:first-child {
+  left: 0;
+  z-index: 3;
+  border-right: 1px solid #edeef0;
+}
+
+/* Only true data rows get a frozen first column; the section, part and note
+   rows are single colSpan cells and would tear if pinned. */
+.sticky-table tbody tr.data-row td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: white;
+  border-right: 1px solid #edeef0;
+}
+
+.sticky-table tbody tr.data-row:hover td:first-child {
+  background-color: #fafbfc;
+}
+
+.section-row td,
+.section-row:hover td {
+  cursor: pointer;
+  user-select: none;
+  background-color: #131b2e;
+  color: white;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Keeps the section name in view while the table scrolls sideways. */
+.section-row-label {
+  position: sticky;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Top-level block of the sheet (Table A1, Income statement, ...) */
+.part-row td,
+.part-row:hover td {
+  background-color: #eef0f4;
+  color: #131b2e;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-top: 2px solid #131b2e;
+  border-bottom: 1px solid #d8dae0;
+  user-select: none;
+}
+
+.part-row.clickable td,
+.part-row.clickable:hover td {
+  cursor: pointer;
+}
+
+.part-row-label {
+  position: sticky;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.part-row-count,
+.section-row-count {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.part-row-count {
+  color: #6b7280;
+}
+
+/* Rows that are commentary in the sheet rather than reported figures. */
+.note-row td,
+.note-row:hover td {
+  color: #6b7280;
+  font-style: italic;
+  background-color: #fcfcfd;
+}
+
+/* Assumptions tab: many small numeric inputs per shock */
+.assumption-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.assumption-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.assumption-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.assumption-input input,
+.assumption-input select {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 2px solid #3b82f6;
+  border-radius: 6px;
+  background-color: #eff6ff;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.assumption-input input:disabled,
+.assumption-input select:disabled {
+  border-color: #d1d5db;
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.assumption-field.dirty .assumption-input input,
+.assumption-field.dirty .assumption-input select {
+  border-color: #b45309;
+  background-color: #fffbeb;
+}
+
+.assumption-field.invalid .assumption-input input,
+.assumption-field.invalid .assumption-input select {
+  border-color: #c2540a;
+  background-color: #fdf2ec;
+}
+
+.assumption-unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  width: 14px;
+}
+
+.assumption-hint {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.assumption-hint.error {
+  color: #c2540a;
+  font-weight: 600;
+}
+
+.assumption-hint.note {
+  color: #b45309;
+}
+
+.banner {
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  border: 1px solid;
+}
+
+.banner.ok {
+  background-color: #e6f4ea;
+  border-color: #b7e0c2;
+  color: #1a7f37;
+}
+
+.banner.bad {
+  background-color: #fdeee0;
+  border-color: #f3cfae;
+  color: #8a3c07;
+}
+
+/* An agreed methodology rather than a fault, so it is not styled as a warning. */
+.banner.note {
+  background-color: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+
+.banner.note strong {
+  font-weight: 700;
+}
+
+.banner ul {
+  margin: 6px 0 0 18px;
+}
+
+.table-select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #111827;
+  background-color: white;
+  max-width: 320px;
+}
+
+.section-row-count {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9aa3b5;
+}
+/* --------------------------------------------------------------------------
+   Charts, states and the redesigned surfaces (all themed by the tokens in
+   index.css).  Hand-rolled SVG charts carry their own SVG text classes.
+   -------------------------------------------------------------------------- */
+
+.chart {
+  margin: 0 0 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.chart figcaption {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.chart svg { width: 100%; height: auto; display: block; }
+
+.chart-label { font-size: 11px; fill: var(--ink-soft); }
+.chart-value { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-bar { fill: var(--navy); }
+.chart-bar.breach { fill: var(--breach); }
+.chart-marker { stroke: var(--breach); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-marker-label { font-size: 10px; fill: var(--breach); }
+.chart-empty { color: var(--muted); font-size: 13px; }
+
+.sparkline polyline { fill: none; stroke: var(--navy); stroke-width: 1.6; }
+
+/* Loading and empty states */
+.loading-state { padding: 40px 0; color: var(--muted); font-size: 14px; }
+
+.loading-bar {
+  height: 3px;
+  width: 180px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--border), var(--navy), var(--border));
+  background-size: 200% 100%;
+  animation: loading-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes loading-slide {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.empty-state { color: var(--muted); font-size: 13px; padding: 24px 0; }
+
+/* Overview */
+.overview-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.link-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.link-card:hover { border-color: var(--navy); transform: translateY(-1px); }
+.link-card .link-card-title { font-weight: 700; color: var(--navy); font-size: 14px; }
+
+.link-card .link-card-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Report pages */
+.report-note { color: var(--muted); font-size: 12px; margin: -4px 0 12px; }
+
+/* Responsive: below 900px the rail leaves the flow entirely and becomes a
+   drawer over the content, with the top bar holding the only handle to it.
+   Wrapping twelve links into a top strip - what this did before - pushed the
+   content off the first screen, so the menu needs a real toggle there. */
+@media (max-width: 900px) {
+  .app-layout { flex-direction: column; }
+
+  .topbar { display: flex; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: var(--sidebar-w);
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* The drawer is always the full width - the collapsed rail is a desktop
+     idea, and carrying it here would open a drawer of unlabelled icons. */
+  .sidebar[data-collapsed='true'] { width: var(--sidebar-w); }
+  .sidebar[data-collapsed='true'] .sidebar-brand { display: flex; }
+  .sidebar[data-collapsed='true'] .sidebar-head {
+    justify-content: flex-start;
+    padding: 14px 12px 14px 16px;
+  }
+  .sidebar[data-collapsed='true'] .sidebar-link {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+  .sidebar[data-collapsed='true'] .sidebar-link-text { display: block; }
+  .sidebar[data-collapsed='true'] .sidebar-section {
+    height: auto;
+    margin: 0;
+    padding: 14px 12px 6px;
+    font-size: 10px;
+    border-top: none;
+  }
+  .sidebar[data-collapsed='true'] .sidebar-foot { display: block; }
+  .sidebar[data-collapsed='true'] .sidebar-round { padding: 14px 16px 4px; }
+
+  .sidebar[data-mobile-open='true'] { transform: none; }
+
+  .main-content { padding: 20px 16px; }
+  .data-table-wrapper.sticky-table { max-height: none; }
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.btn-ghost[aria-pressed='true'] {
+  background-color: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
